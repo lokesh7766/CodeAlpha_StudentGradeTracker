@@ -1,4 +1,4 @@
-Public class Student{
+public class Student{
  private int marks;
  private String name;
  private String usn ;
@@ -20,7 +20,7 @@ public  String getUsn(){
 public int getMarks(){
 
     return marks;
-    
+
 }
 
 }
