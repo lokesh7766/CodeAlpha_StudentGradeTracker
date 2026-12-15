@@ -1,5 +1,6 @@
 import java.util.Scanner;
 import java.util.ArrayList;
+import java.util.InputMismatchException;
 
 public static void main(String[] args) {
     Scanner sc = new Scanner(System.in);
@@ -8,13 +9,30 @@ public static void main(String[] args) {
     int count = sc.nextInt();
     sc.nextLine();
     for (int i = 0; i < count; i++) {
-        System.out.println("enter the marks");
-        int marks = sc.nextInt();
+      
         System.out.println("enter the name \n");
         String name = sc.next();
 
         System.out.println("enter the usn ");
         String usn = sc.next();
+          
+        int marks; 
+        while(true){
+try{
+    System.out.println("enter the marks 0 to 100");
+    marks = sc.nextInt();
+       sc.nextLine();
+                    if (marks >= 0 && marks <= 100) {
+                        break;
+                    }
+                    System.out.println("Marks must be between 0 and 100.");
+}
+catch( InputMismatchException e){
+    System.out.println("error " + e.getMessage());
+    System.out.println("enter correct number");
+}
+    
+        }
         students.add(new Student(marks, name, usn));
 
     }
@@ -44,7 +62,7 @@ public static void main(String[] args) {
         System.out.println(" no students have been entered ");
     }
 
-System.out.println("%-15s%-12s%6s%\n");
+System.out.printf("%-15s%-12s%6s%n", "Name", "USN", "Marks");
 System.out.println("-".repeat(20));
     for (Student s : students) {
         System.out.printf("%-15s %-12s %6.2f%n",
