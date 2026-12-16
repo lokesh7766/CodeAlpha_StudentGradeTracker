@@ -69,5 +69,40 @@ System.out.println("-".repeat(20));
                 s.getName(), s.getUsn(), s.getMarks());
     }
     System.out.println();
+        while (running) {
+        System.out.println("\n===== Student Grade Tracker =====");
+        System.out.println("1. Add student");
+        System.out.println("2. View report");
+        System.out.println("3. Search by USN");
+        System.out.println("4. Exit");
+        System.out.print("Choose: ");
+    int choice;
+try {
+    choice = nextInt();
+sc.nextLine();
+    
+} catch (Exception e) {
+System.out.print(e)
+    // TODO: handle exception
+}  switch (choice) {
+            case 1:
+                addStudent(sc, students);
+                break;
+            case 2:
+                showReport(students);
+                break;
+            case 3:
+                searchByUsn(sc, students);
+                break;
+            case 4:
+                running = false;
+                System.out.println("Goodbye!");
+                break;
+            default:
+                System.out.println("Invalid choice. Pick 1 to 4.");
+        }
+    }    
+    
+    
     sc.close();
 }
